@@ -4,6 +4,10 @@
 
 Verified on the Huawei MateBook 13 (2020), WRTB-WXX9, Intel Core i7-10510U, BIOS 1.26, Windows 11.
 
+## Quick links
+
+[Fix](#fix) · [Diagnose](#diagnose) · [Technical analysis](docs/technical-analysis.md) · [Compatibility](docs/compatibility.md) · [Report a result](https://github.com/StrikerFRFX/huawei-matebook-fingerprint-fix/issues/new/choose)
+
 ## Symptoms
 
 Missing Windows Hello fingerprint option and Biometric devices category, despite the Goodix driver being installed and Huawei PC Manager reporting current drivers.
@@ -55,3 +59,15 @@ The controller should now be Intel(R) Serial IO SPI Host Controller - 02AB with 
 Verified on the configuration above only. Other models may require different packages. Independent investigation, not an official Huawei advisory. No driver binaries are distributed.
 
 Documentation: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), Jack Trickett.
+
+## Documentation and community
+
+- [Detailed technical analysis](docs/technical-analysis.md) — Windows, Linux and ACPI findings.
+- [Compatibility register](docs/compatibility.md) — verified hardware and independent confirmations.
+- [Report a successful fix or troubleshooting issue](https://github.com/StrikerFRFX/huawei-matebook-fingerprint-fix/issues/new/choose).
+- [Contribution guidance](CONTRIBUTING.md).
+- [Community announcement on Reddit](https://www.reddit.com/r/Huawei/comments/1ydv54b/solved_matebook_13_2020_missing_fingerprint/).
+
+## Resolution evidence
+
+On the author's machine, Device Manager showed the Goodix Fingerprint SPI Device on Intel(R) Serial IO SPI Host Controller - 02AB with status 'This device is working properly'. Windows Hello fingerprint enrolment and sign-in were restored. See the technical analysis for the diagnostic chain. Huawei and Microsoft reports have been submitted by the author; no vendor acknowledgement or independent confirmation is claimed yet.
