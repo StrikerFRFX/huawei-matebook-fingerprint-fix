@@ -1,0 +1,37 @@
+name: Compatibility report
+description: Report a different laptop or configuration
+title: "[Compatibility report] "
+body:
+  - type: markdown
+    attributes:
+      value: "Redact serial numbers, recovery keys and personal information. Do not disable security protections or install unmatched drivers."
+  - type: input
+    id: model
+    attributes:
+      label: Laptop model and BIOS version
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version and build
+    validations:
+      required: true
+  - type: input
+    id: controller
+    attributes:
+      label: SPI controller hardware ID
+    validations:
+      required: true
+  - type: textarea
+    id: drivers
+    attributes:
+      label: Driver details
+      description: Original and installed INF names and versions, and ACPI child device ID if present.
+  - type: textarea
+    id: result
+    attributes:
+      label: Findings
+      description: Describe whether the fix was tested, and any differences in hardware IDs or matching driver packages.
+    validations:
+      required: true
