@@ -1,0 +1,57 @@
+# Huawei MateBook fingerprint reader fix
+
+**Author: Jack Trickett (StrikerFRFX)** — 5 December 2026
+
+Verified on the Huawei MateBook 13 (2020), WRTB-WXX9, Intel Core i7-10510U, BIOS 1.26, Windows 11.
+
+## Symptoms
+
+Missing Windows Hello fingerprint option and Biometric devices category, despite the Goodix driver being installed and Huawei PC Manager reporting current drivers.
+
+## Root cause
+
+The SPI controller `PCI\VEN_8086&DEV_02AB` was bound to the chipset placeholder `cometlakepch-lpsystem.inf` 10.1.27.5 rather than a functional SPI bus driver. Windows never enumerated the Goodix sensor `ACPI\GXFP51A0`, leaving `gfspi.inf` 1.1.141.40 without a device to bind to.
+
+## Diagnose
+
+```powershell
+Get-PnpDevice -PresentOnly | Where-Object InstanceId -like 'PCI\VEN_8086&DEV_02AB*' | ForEach-Object {
+  Get-PnpDeviceProperty -InstanceId $_.InstanceId -KeyName DEVPKEY_Device_FriendlyName, DEVPKEY_Device_DriverInfPath, DEVPKEY_Device_DriverVersion, DEVPKEY_Device_Children | Select-Object KeyName, Data
+}
+Get-PnpDevice | Where-Object InstanceId -like 'ACPI\GXFP*'
+pnputil /enum-drivers
+```
+
+If the controller is Intel(R) LPSS: SPI #1, has no children and uses the chipset INF, this fix may apply. If the controller already has a Goodix child, investigate the fingerprint driver instead.
+
+## Fix
+
+1. Search the [Microsoft Update Catalog](https://www.catalog.update.microsoft.com/Search.aspx?q=VEN_8086%26DEV_02AB) for `VEN_8086&DEV_02AB`.
+2. Download **Intel Corporation - System - 30.100.2132.2** (approximately 210 KB CAB in the tested case).
+3. In administrator PowerShell, extract the package (substitute your actual CAB path):
+
+```powershell
+New-Item -ItemType Directory -Force C:\Temp\spi_drv
+C:\Windows\System32\expand.exe -F:* 'C:\path\downloaded.cab' C:\Temp\spi_drv
+Select-String -Path C:\Temp\spi_drv\iaLPSS2_SPI_CNL.inf -Pattern '02AB|DriverVer'
+```
+
+4. Verify the INF covers `PCI\VEN_8086&DEV_02AB` and version 30.100.2132.2. Do not install on mismatched hardware.
+
+```powershell
+pnputil /add-driver C:\Temp\spi_drv\iaLPSS2_SPI_CNL.inf /install
+```
+
+5. Restart and enrol a fingerprint under Settings → Accounts → Sign-in options (a PIN must already be set).
+
+The signed driver fix requires no BIOS changes, registry edits or disabling security protections.
+
+## Verify and troubleshoot
+
+The controller should now be Intel(R) Serial IO SPI Host Controller - 02AB with child `ACPI\GXFP51A0\1`. Check Device Manager and test Windows Hello. If the child appears but the biometric device does not, investigate the Huawei Goodix driver. Check the Windows Biometric Service if Hello remains unavailable. To undo, use the SPI controller's Driver → Roll Back Driver option in Device Manager.
+
+## Scope
+
+Verified on the configuration above only. Other models may require different packages. Independent investigation, not an official Huawei advisory. No driver binaries are distributed.
+
+Documentation: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), Jack Trickett.
