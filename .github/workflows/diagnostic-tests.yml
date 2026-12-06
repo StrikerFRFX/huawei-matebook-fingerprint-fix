@@ -1,0 +1,23 @@
+name: Diagnostic tests
+on:
+  push:
+    paths:
+      - 'tools/**'
+      - 'tests/**'
+      - '.github/workflows/diagnostic-tests.yml'
+  pull_request:
+    paths:
+      - 'tools/**'
+      - 'tests/**'
+      - '.github/workflows/diagnostic-tests.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  assessment:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run offline tests on Windows PowerShell
+        shell: powershell
+        run: ./tests/Test-Assessment.ps1
