@@ -1,5 +1,7 @@
 # Huawei MateBook fingerprint reader fix
 
+[![Diagnostic tests](https://github.com/StrikerFRFX/huawei-matebook-fingerprint-fix/actions/workflows/diagnostic-tests.yml/badge.svg)](https://github.com/StrikerFRFX/huawei-matebook-fingerprint-fix/actions/workflows/diagnostic-tests.yml)
+
 **Author: Jack Trickett (StrikerFRFX)** — 5 December 2026
 
 Verified on the Huawei MateBook 13 (2020), WRTB-WXX9, Intel Core i7-10510U, BIOS 1.26, Windows 11.
@@ -16,9 +18,9 @@ Missing Windows Hello fingerprint option and Biometric devices category, despite
 
 The SPI controller `PCI\VEN_8086&DEV_02AB` was bound to the chipset placeholder `cometlakepch-lpsystem.inf` 10.1.27.5 rather than a functional SPI bus driver. Windows never enumerated the Goodix sensor `ACPI\GXFP51A0`, leaving `gfspi.inf` 1.1.141.40 without a device to bind to.
 
-## Automated diagnostic (preview)
+## Automated diagnostic (v1.0.0)
 
-A read-only [PowerShell diagnostic tool](tools/README.md) is available for testing. Version 0.1.0 was tested successfully on the author's repaired MateBook under Windows PowerShell 5.1. Version 0.2.0 is a preview awaiting hardware validation. See the [changelog](CHANGELOG.md). The manual fix remains the verified procedure.
+A read-only [PowerShell diagnostic tool](tools/README.md) is available for testing. Version 0.1.0 was tested successfully on the author's repaired MateBook under Windows PowerShell 5.1. Version 0.2.0 passed elevated and non-elevated hardware checks and all 11 offline CI tests; v1.0.0 promotes that implementation with a version-string change. Physical validation remains limited to the author's repaired machine. See the [changelog](CHANGELOG.md). The manual fix remains the verified procedure.
 
 ## Diagnose
 
