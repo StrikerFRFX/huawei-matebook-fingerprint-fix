@@ -91,7 +91,7 @@ if ($controllers.Count -eq 1) {
 $service = Get-Service -Name WbioSrvc -ErrorAction SilentlyContinue
 $assessment = Get-Assessment $controllers.Count $sensors.Count $originalInf $childrenKnown $childCount
 $report = [pscustomobject][ordered]@{
-    ToolVersion = '0.2.0'
+    ToolVersion = '1.0.0'
     Elevated = $isElevated
     Model = $model
     BIOS = $bios
