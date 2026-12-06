@@ -1,4 +1,4 @@
-# Diagnostic tool (preview 0.2.0)
+# Diagnostic tool (v1.0.0)
 
 Download Test-MateBookFingerprint.ps1 from the tools directory using GitHub's Download raw file control. Review the script before running it. Open Windows PowerShell, navigate to the download directory, and run:
 
@@ -30,4 +30,4 @@ The report also includes elevation status, model, BIOS, driver service, metadata
 
 No driver installation, registry modification, network calls or security changes are performed. JSON output omits full device instance IDs and serial numbers. Review output before sharing.
 
-Version 0.1.0 was successfully tested on the author's repaired MateBook using Windows PowerShell 5.1, including JSON output and elevated INF identification. Version 0.2.0 awaits hardware validation. The non-elevated fallback is best-effort and has not been verified. The included offline assessment tests are provided for local validation. Report false positives and failures through GitHub Issues. The original manual fix remains the verified procedure.
+Version 0.1.0 was successfully tested on the author's repaired MateBook using Windows PowerShell 5.1, including JSON output and elevated INF identification. Version 0.2.0 was validated on the author's repaired MateBook in elevated and non-elevated Windows PowerShell 5.1, including DISM, English PnPUtil fallback, JSON output and report-file creation. All 11 offline cases passed in Windows CI. Version 1.0.0 changes only the script version string. Missing-driver detection is simulated, not physically reproduced. Other hardware and non-English fallback output remain unverified. The included offline assessment tests are provided for local validation. Report false positives and failures through GitHub Issues. The original manual fix remains the verified procedure.
