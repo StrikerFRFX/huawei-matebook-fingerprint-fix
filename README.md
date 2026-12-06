@@ -18,7 +18,7 @@ The SPI controller `PCI\VEN_8086&DEV_02AB` was bound to the chipset placeholder 
 
 ## Automated diagnostic (preview)
 
-A read-only [PowerShell diagnostic tool](tools/README.md) is available for testing. It is not yet runtime-validated on Windows; the manual diagnostic below remains the verified approach.
+A read-only [PowerShell diagnostic tool](tools/README.md) is available for testing. Version 0.1.0 was tested successfully on the author's repaired MateBook under Windows PowerShell 5.1. Version 0.2.0 is a preview awaiting hardware validation. See the [changelog](CHANGELOG.md). The manual fix remains the verified procedure.
 
 ## Diagnose
 
