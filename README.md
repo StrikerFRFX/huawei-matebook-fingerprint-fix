@@ -16,6 +16,10 @@ Missing Windows Hello fingerprint option and Biometric devices category, despite
 
 The SPI controller `PCI\VEN_8086&DEV_02AB` was bound to the chipset placeholder `cometlakepch-lpsystem.inf` 10.1.27.5 rather than a functional SPI bus driver. Windows never enumerated the Goodix sensor `ACPI\GXFP51A0`, leaving `gfspi.inf` 1.1.141.40 without a device to bind to.
 
+## Automated diagnostic (preview)
+
+A read-only [PowerShell diagnostic tool](tools/README.md) is available for testing. It is not yet runtime-validated on Windows; the manual diagnostic below remains the verified approach.
+
 ## Diagnose
 
 ```powershell
