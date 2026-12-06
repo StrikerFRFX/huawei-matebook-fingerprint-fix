@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.0 — 2026-12-06
+
+- Promote the validated 0.2.0 implementation; only the script version string changes.
+- Confirm elevated DISM and non-elevated English PnPUtil metadata resolution, JSON output and report-file creation on WRTB-WXX9, BIOS 1.26, Windows PowerShell 5.1.
+- Confirm 8 assessment and 3 INF-resolution cases passed in [Windows CI](https://github.com/StrikerFRFX/huawei-matebook-fingerprint-fix/actions/runs/47588156241).
+- Scope remains one repaired physical machine; missing-driver detection is simulated and other models are unverified.
+
+
 ## 0.2.0 (preview)
 
 - Add elevation status and best-effort non-elevated original INF resolution using English PnPUtil output.
